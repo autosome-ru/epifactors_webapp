@@ -7,8 +7,7 @@ gem 'bigdecimal'
 # Use sqlite3 as the database for Active Record
 gem 'sqlite3'
 # Use SCSS for stylesheets
-gem 'sass-rails'
-gem 'sassc'
+gem 'dartsass-rails'
 # Use Terser as compressor for JavaScript assets
 gem 'terser'
 # Use CoffeeScript for .js.coffee assets and views

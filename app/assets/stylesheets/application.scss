@@ -1,0 +1,22 @@
+@use "epifactors";
+@use "jq";
+@use "nav";
+
+@use "protein_complexes";
+@use "samples";
+@use "tablesorter";
+@use "whole_project";
+
+@use "jquery-tablesorter/theme.blue";
+
+.grant {
+  font-size: 0.8em;
+  margin-top: 40px;
+  margin-right: 10px;
+  text-align: right;
+  color: #555;
+}
+
+.license {
+  margin: 5px 2px;
+}
