@@ -134,7 +134,7 @@ animate_svg = function() {
 };
 
 
-onload_callback = function() {
+onloadCallback = function() {
   animate_svg();
   $('#main_scheme_png_stub').hide();
   $('.loading_figure').hide();
@@ -142,7 +142,18 @@ onload_callback = function() {
 
 load_svg = function() {
   //$('#main_scheme_svg').load('https://gattaca.imppc.org/svgs/main_scheme.svg', null, function(response, status, xhr) {
-  $('#main_scheme_svg').load("<%= asset_path('main_scheme.svg') %>", null, onload_callback);
+
+  const element = document.getElementById("main_scheme_svg")
+
+  if (!element) return
+
+  const svgUrl = element.dataset.svgUrl
+
+  if (!svgUrl) {
+    throw new Error("#main_scheme_svg does not have data-svg-url")
+  }
+
+  $(element).load(svgUrl, onloadCallback)
 }
 
 $(document).ready(load_svg)
