@@ -1,5 +1,4 @@
 import $ from "jquery";
-import "../vendor/tablesorter";
 
 /*! tablesorter Grouping widget - updated 10/26/2014 (v2.18.0)
  * Requires tablesorter v2.8+ and jQuery 1.7+

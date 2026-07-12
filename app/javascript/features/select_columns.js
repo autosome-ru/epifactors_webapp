@@ -42,17 +42,17 @@ import "../vendor/tablesorter";
       $columnSelector.prepend($(buttons_html));
 
       $columnSelector.find('.show-all').click(function(e) {
-        e.preventDefault;
+        e.preventDefault();
         $columnSelector.find('input:checkbox').check();
       });
 
       $columnSelector.find('.hide-all').click(function(e) {
-        e.preventDefault;
+        e.preventDefault();
         $columnSelector.find('input:checkbox').uncheck();
       });
 
       $columnSelector.find('.default-columns').click(function(e) {
-        e.preventDefault;
+        e.preventDefault();
         $('table.attach-column-selector thead th').each(function(index, el) {
           const column_index = $(el).data('column');
           const $checkbox = $columnSelector.find('input:checkbox[data-column=' + column_index + ']');

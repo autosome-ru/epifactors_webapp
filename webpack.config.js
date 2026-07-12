@@ -2,9 +2,7 @@ const path    = require("path")
 const webpack = require("webpack")
 
 module.exports = {
-  mode: process.env.NODE_ENV === "production"
-    ? "production"
-    : "development",
+  mode: (process.env.NODE_ENV === "production") ? "production" : "development",
   devtool: "source-map",
   entry: {
     application: "./app/javascript/application.js"

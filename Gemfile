@@ -28,10 +28,6 @@ gem 'spring',        group: :development
 # Use ActiveModel has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 
-# Use unicorn as the app server
-# gem "rack", "~> 2.2"
-# gem "rack-session", "~> 1.0"
-# gem "rackup", "~> 1.0"
 gem 'puma'
 
 # Use Capistrano for deployment
@@ -39,8 +35,6 @@ gem 'puma'
 
 # Use debugger
 # gem 'byebug', group: [:development, :test]
-
-# gem "webpacker"
 
 group :development do
   gem "listen"
@@ -76,6 +70,5 @@ end
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
-# gem 'concurrent-ruby', '1.3.4'
 gem 'sprockets', '>= 3.0'
 gem "jsbundling-rails", "~> 1.3"

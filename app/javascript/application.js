@@ -1,10 +1,6 @@
-import $ from "jquery";
+import "jquery";
 import "bootstrap";
 import { initBootstrapWidgets } from "./initializers/bootstrap";
-
-// For old code, Bootstrap 3 and inline-scripts
-window.$ = $;
-window.jQuery = $;
 
 import "select2"
 
