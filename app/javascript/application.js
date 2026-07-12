@@ -1,29 +1,25 @@
 import $ from "jquery";
+import "bootstrap";
 import { initBootstrapWidgets } from "./initializers/bootstrap";
 
 // For old code, Bootstrap 3 and inline-scripts
 window.$ = $;
 window.jQuery = $;
 
-// Bootstrap 3 declares $.fn.popover, $.fn.tooltip,
-// $.fn.modal and other jQuery-plugins
-require("bootstrap/dist/js/bootstrap");
+import "select2"
 
-require("select2");
-
-require("jquery-ui/ui/widgets/datepicker");
-require("jquery-ui/ui/widgets/slider");
-require("jquery-ui/ui/widgets/spinner");
+import "jquery-ui/ui/widgets/datepicker"
+import "jquery-ui/ui/widgets/slider"
+import "jquery-ui/ui/widgets/spinner"
 
 // Tablesorter should be loaded before calling `.tablesorter()`
-require("./vendor/tablesorter");
+import "./vendor/tablesorter"
 
-// Прикладной код должен идти после библиотек
-require("./features/animate_svg");
-require("./features/epigenes");
-require("./features/expression_table");
-require("./features/formatters");
-require("./features/select_columns");
-require("./features/tablesorter_defaults");
+import "./features/animate_svg"
+import "./features/epigenes"
+import "./features/expression_table"
+import "./features/formatters"
+import "./features/select_columns"
+import "./features/tablesorter_defaults"
 
 document.addEventListener('DOMContentLoaded', initBootstrapWidgets);

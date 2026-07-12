@@ -1,4 +1,7 @@
-//= require ./formatters.js
+import $ from "jquery";
+import "bootstrap"
+import "../vendor/tablesorter";
+import "./formatters"
 
 ;(function(epigeneDB, $, undefined) {
   epigeneDB.defaultWidgetOptions = {
@@ -50,7 +53,7 @@
             const selected = $select.val() || [];
             $hidden
               .val(selected.length ? JSON.stringify(selected) : '')
-              .trigger('search', false); // правильный вызов :contentReference[oaicite:2]{index=2}
+              .trigger('search', false); // correct invocation :contentReference[oaicite:2]{index=2}
           }
 
           function rebuildOptionsFromColumn(onlyAvail = false) {
@@ -91,25 +94,25 @@
 
       filter_functions: {
         '.splitted_terms_filter': function(e, n, f, i, $r, c, data) {
-          if (!f) return true; // пустой фильтр = показываем всё
+          if (!f) return true; // empty filter = show everything
 
           let selected;
           try {
             selected = JSON.parse(f);
           } catch (err) {
-            // на случай если вдруг прилетело не JSON
+            // in case JSON was incorrect
             selected = [String(f)];
           }
 
-          // нормализация регистра, если у вас включён ignoreCase
+          // normalize case when ignoreCase turned on
           const ignoreCase = c && c.widgetOptions ? c.widgetOptions.filter_ignoreCase : true;
           const norm = (s) => ignoreCase ? String(s).toLowerCase() : String(s);
           const selectedSet = new Set(selected.map(norm));
 
-          // разбиваем содержимое ячейки на токены
+          // split cell into tokens
           const tokens = String(e).split(',').map(s => s.trim()).filter(Boolean);
 
-          // true если хотя бы один токен из ячейки входит в выбранные
+          // true if at least one token in the cell is in selected list
           return tokens.some(t => selectedSet.has(norm(t)));
         }
       },
@@ -117,12 +120,12 @@
       filter_selectSource : {
         '.splitted_terms_filter' : function(table, column, onlyAvail){
           // get an array of all table cell contents for a table column
-          var array = $.tablesorter.filter.getOptions(table, column, onlyAvail);
+          const array = $.tablesorter.filter.getOptions(table, column, onlyAvail);
           // manipulate the array as desired, then return it
-          var tokens = [];
+          let tokens = [];
 
           $.each(array, function(i,el) {
-            var tokens_in_cell = $.map(el.split(', '), $.trim);
+            const tokens_in_cell = $.map(el.split(', '), $.trim);
             tokens = tokens.concat( tokens_in_cell );
           });
 
@@ -170,7 +173,7 @@
   //               {my: 'own configuration options', }
   //         )
   epigeneDB.configForWidgets = function(widgetList) {
-    var widgetConfig = {};
+    const widgetConfig = {};
     $.each(widgetList, function(i, widgetName){
       return $.extend(widgetConfig, epigeneDB.defaultWidgetOptions[widgetName] || {});
     });
@@ -192,4 +195,4 @@
       $(this).find('.has-tooltip').tooltip(); // As headers can be rerendered, collective .tooltip() call doesn't work
     }
   }
-})(window.epigeneDB = window.epigeneDB || {}, jQuery);
+})(window.epigeneDB = window.epigeneDB || {}, $);

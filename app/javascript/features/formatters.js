@@ -1,3 +1,6 @@
+import $ from "jquery";
+import "../vendor/tablesorter";
+
 ;(function(epigeneDB, $, undefined) {
 
   epigeneDB.gene_id_link = function(gene_id) {
@@ -19,17 +22,16 @@
 
   // genename_with_id is `SMARCA4#561` -- a SMARCA4 gene with id 561.
   epigeneDB.epigeneDB_gene_link = function(genename_with_id) {
-    var gene_name, gene_id,
-        match = /^(.+)#(\d+)$/.exec(genename_with_id);
+    const match = /^(.+)#(\d+)$/.exec(genename_with_id);
     if (!match) { return genename_with_id; }
-    gene_name = match[1];
-    gene_id = match[2];
+    const gene_name = match[1];
+    const gene_id = match[2];
     return '<a href="/genes/' + gene_id +'">' + gene_name + '</a>';
   };
 
   // genename_with_id is `SMARCA4#561` -- a SMARCA4 gene with id 561.
   epigeneDB.epigeneDB_gene_name_only = function(genename_with_id) {
-    var match = /^(.+)#(\d+)$/.exec(genename_with_id);
+    const match = /^(.+)#(\d+)$/.exec(genename_with_id);
     if (!match) { return genename_with_id; }
     return match[1];
   };
@@ -55,14 +57,14 @@
   };
 
   epigeneDB.pfam_domain_link = function(pfam_info) {
-    var infos = $.trim(pfam_info).split(/\s+/);
+    const infos = $.trim(pfam_info).split(/\s+/);
     return '<a href="https://www.ebi.ac.uk/interpro/entry/pfam/' + infos[1] + '/">' + infos.slice(0, 2).join('&nbsp;') + '</a> (' + infos.slice(2).join(', ') + ')';
   };
 
   epigeneDB.expression_bar = function(value, data) {
-    var tbodyIndex      = data.config.$tbodies.index( data.$cell.parents('tbody').filter(':first') ),
-        max_expression  = data.config.cache[tbodyIndex].colMax[data.columnIndex],
-        percentage      = 100.0 * value / max_expression;
+    const tbodyIndex      = data.config.$tbodies.index( data.$cell.parents('tbody').filter(':first') );
+    const max_expression  = data.config.cache[tbodyIndex].colMax[data.columnIndex];
+    const percentage      = 100.0 * value / max_expression;
     return Number(value).toFixed(1) + '<div class="expression-bar" style="width:' + percentage + '%;">' + '</div>';
   };
 
@@ -71,14 +73,13 @@
   }
 
   epigeneDB.sample_link = function(value, data) {
-    var match, name, library_id, extract_name, sample_format, url;
-    match = /^(.+)\.(CNhs\w+)\.(\w+-\w+)?$/.exec(value);
-    name = match[1];
-    library_id = match[2];
-    extract_name = match[3];
-    sample_format = data.$header && data.$header.data('sample-format');
-    url = '/samples/' + library_id;
-    fantom_sstar_url = 'https://fantom.gsc.riken.jp/5/sstar/FF:' + extract_name;
+    const match = /^(.+)\.(CNhs\w+)\.(\w+-\w+)?$/.exec(value);
+    const name = match[1];
+    const library_id = match[2];
+    const extract_name = match[3];
+    const sample_format = data.$header && data.$header.data('sample-format');
+    const url = '/samples/' + library_id;
+    const fantom_sstar_url = 'https://fantom.gsc.riken.jp/5/sstar/FF:' + extract_name;
     if (!sample_format || sample_format == 'short') {
       return '<a href="' + url + '"">' + name + '</a> <span class="fantom-external-link">(<a href="' + fantom_sstar_url + '">FANTOM5 SSTAR</a>)</span>';
     } else if (sample_format == 'full') {
@@ -110,21 +111,15 @@
     join_enumeration:   ', ',
   };
 
-  var markup_comb_alternatives,
-      markup_comb_term,
-      multiterm,
-      formatter_preserving_text,
-      make_tablesorter_formatters;
-
   // 'abc|def' --> '<div class="alternative_uniprot">abc</div><div class="alternative_uniprot">def</div>']
-  markup_comb_alternatives = function(comb_part, term_formatter, wrappers) {
-    var tokens = comb_part.split('|');
+  const markup_comb_alternatives = function(comb_part, term_formatter, wrappers) {
+    const tokens = comb_part.split('|');
     return $.map(tokens, function(token) {
       return wrappers.alternative[0] + markup_comb_term($.trim(token), term_formatter, wrappers) + wrappers.alternative[1];
     }).join(wrappers.join_alternatives);
   };
 
-  markup_comb_term = function(term, term_formatter, wrappers) {
+  const markup_comb_term = function(term, term_formatter, wrappers) {
     if (term.slice(-1) == '+') {
       return wrappers.multiple[0] + markup_comb_term(term.slice(0, -1), term_formatter, wrappers) + wrappers.multiple[1];
     } else if (term.slice(-1) == '?') {
@@ -137,7 +132,7 @@
   };
 
   epigeneDB.markup_comb = function(comb, term_formatter, wrappers) {
-    var tokens = comb.split(',');
+    let tokens = comb.split(',');
 
     tokens = $.map(tokens, $.trim);
     return wrappers.comb[0] + $.map(tokens, function(term){
@@ -156,19 +151,19 @@
     return epigeneDB.markup_comb(txt, epigeneDB.epigeneDB_gene_name_only, epigeneDB.comb_plain_wrappers);
   }
 
-  multiterm = function(apply_func, joining_sequence, splitter_pattern) {
+  const multiterm = function(apply_func, joining_sequence, splitter_pattern) {
     if (typeof(splitter_pattern)==='undefined') splitter_pattern = ', ';
     if (typeof(joining_sequence)==='undefined') joining_sequence = ', ';
     return function(multiple_ids) {
-      var terms = multiple_ids.split(splitter_pattern);
+      let terms = multiple_ids.split(splitter_pattern);
       terms = $.map(terms, $.trim);
       return $.map(terms, apply_func).join(joining_sequence)
     };
   };
 
-  formatter_preserving_text = function(formatter, preservedTextFormatter) {
+  const formatter_preserving_text = function(formatter, preservedTextFormatter) {
     return function(text, data) {
-      var preservedText = $.isFunction(preservedTextFormatter) ? preservedTextFormatter(text, data) : text;
+      const preservedText = $.isFunction(preservedTextFormatter) ? preservedTextFormatter(text, data) : text;
       if (!data.$cell.attr(data.config.textAttribute)) {
         data.$cell.attr(data.config.textAttribute, preservedText);
       }
@@ -176,7 +171,7 @@
     };
   };
 
-  formatter_ignoring_sharp = function(formatter) {
+  const formatter_ignoring_sharp = function(formatter) {
     return function(text, data) {
       if (text == '#') {
         return '#';
@@ -186,10 +181,9 @@
     };
   }
 
-  make_tablesorter_formatters = function(formatters, preserveFormatters) {
-    var result = {},
-        selector;
-    for (selector in formatters) {
+  const make_tablesorter_formatters = function(formatters, preserveFormatters) {
+    let result = {};
+    for (let selector in formatters) {
       result[selector] = formatter_ignoring_sharp(
                             formatter_preserving_text(
                                 formatters[selector],
@@ -225,18 +219,16 @@
 
   // apply formatters outside of tablesorter
   epigeneDB.apply_formatters = function(jquery_selector) {
-    var selector, formatter;
-    for (selector in epigeneDB.formatters) {
-      formatter = formatter_ignoring_sharp(epigeneDB.formatters[selector]);
+    for (let selector in epigeneDB.formatters) {
+      const formatter = formatter_ignoring_sharp(epigeneDB.formatters[selector]);
 
       $(jquery_selector).filter(selector).each(function(ind, elem) {
-        var data = { // mimic table cell
+        const data = { // mimic table cell
           $cell: $(elem).eq(0),
         };
-        window.dat = data;
         $(elem).html( formatter($(elem).text(), data) );
       });
     };
   };
 
-})(window.epigeneDB = window.epigeneDB || {}, jQuery);
+})(window.epigeneDB = window.epigeneDB || {}, $);

@@ -1,3 +1,7 @@
+import $ from "jquery";
+import "bootstrap"
+import "../vendor/tablesorter";
+
 ;(function(epigeneDB, $, undefined){
 
   $.fn.check = function() {
@@ -26,11 +30,11 @@
       }
     )
     .on('shown.bs.popover', function () { // bootstrap popover event triggered when the popover opens
-      $columnSelector = $('#column-selector-target')
+      const $columnSelector = $('#column-selector-target')
 
       // call this function to copy the column selection code into the popover
       $.tablesorter.columnSelector.attachTo($('table.attach-column-selector'), $columnSelector);
-      var buttons_html =  '<div>' +
+      const buttons_html =  '<div>' +
                           '<a href="#" class="default-columns">Default</a> / ' +
                           '<a href="#" class="hide-all">Hide all</a> / ' +
                           '<a href="#" class="show-all">Show all</a>' +
@@ -50,8 +54,8 @@
       $columnSelector.find('.default-columns').click(function(e) {
         e.preventDefault;
         $('table.attach-column-selector thead th').each(function(index, el) {
-          var column_index = $(el).data('column'),
-              $checkbox = $columnSelector.find('input:checkbox[data-column=' + column_index + ']');
+          const column_index = $(el).data('column');
+          const $checkbox = $columnSelector.find('input:checkbox[data-column=' + column_index + ']');
           if ($(el).is('.columnSelector-false')) {
             $checkbox.uncheck();
           } else {
@@ -70,4 +74,4 @@
       $('body').off('click');
     });
   }
-})(window.epigeneDB = window.epigeneDB || {}, jQuery);
+})(window.epigeneDB = window.epigeneDB || {}, $);

@@ -1,7 +1,9 @@
-//= require ./tablesorter_defaults.js
-//= require ./select_columns.js
+import $ from "jquery";
+import "../vendor/tablesorter";
+import "./tablesorter_defaults"
+import "./select_columns"
 
-var page_ready = function() {
+const page_ready = function() {
   $("#samples").tablesorter(
     $.extend(true, {},
       epigeneDB.defaultConfig,

@@ -28,10 +28,6 @@ module.exports = {
     new webpack.ProvidePlugin({
       $: "jquery",
       jQuery: "jquery",
-
-      // for old wiles which access specifically for window.$
-      "window.$": "jquery",
-      "window.jQuery": "jquery",
     }),
   ],
 }
