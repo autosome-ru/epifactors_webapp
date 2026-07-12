@@ -39,7 +39,7 @@ footer {
   $size: 34px;
   height: $size;
   width: $size;
-  background-image: image-url("loading.gif");
+  // background-image: image-url("loading.gif");  // see asset_urls.css.erb
   background-size: $size $size;
 }
 
@@ -49,7 +49,7 @@ footer {
   background-size: 16px 16px;
   margin-left: 5px;
   vertical-align: bottom;
-  background-image: image-url("uniprot_favicon.ico");
+  // background-image: image-url("uniprot_favicon.ico");  // see asset_urls.css.erb
   display: inline-block;
   &:hover {
     cursor: pointer;
@@ -62,7 +62,7 @@ footer {
   background-size: 16px 16px;
   margin-left: 5px;
   vertical-align: bottom;
-  background-image: image-url("help-icon.png");
+  background-image: image-url("help-icon.png");  // see asset_urls.css.erb
   display: inline-block;
   &:hover {
     cursor: pointer;

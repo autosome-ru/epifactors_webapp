@@ -40,7 +40,7 @@ gem 'puma'
 # Use debugger
 # gem 'byebug', group: [:development, :test]
 
-gem "webpacker"
+# gem "webpacker"
 
 group :development do
   gem "listen"
@@ -78,3 +78,4 @@ end
 gem "bootsnap", require: false
 # gem 'concurrent-ruby', '1.3.4'
 gem 'sprockets', '>= 3.0'
+gem "jsbundling-rails", "~> 1.3"

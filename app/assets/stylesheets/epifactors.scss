@@ -27,7 +27,7 @@
 
 #main_scheme_png_stub{
   display: inline-block;
-  background-image: image-url('main_scheme_100dpi.png');
+  // background-image: image-url('main_scheme_100dpi.png');  // see asset_urls.css.erb
   background-size: 475px 610px;
   margin-left: 50px;
   width: 475px;

@@ -2,10 +2,9 @@
 %html
   %head
     %title= page_title
-    = stylesheet_link_tag 'application', media: 'all' # sprockets
-    = stylesheet_pack_tag 'application', media: 'all' # webpack
-    = javascript_pack_tag 'application', defer: true  # webpack
-    = javascript_include_tag 'application', defer: true # sprockets (after webpack)
+    = stylesheet_link_tag 'application', media: 'all'
+    = stylesheet_link_tag 'asset_urls', media: 'all'
+    = javascript_include_tag 'application', defer: true
     %meta(charset="utf-8")
     %meta(http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1")
     %meta(name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no")
