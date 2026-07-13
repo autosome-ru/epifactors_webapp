@@ -22,44 +22,25 @@
 
   %body
     %header
-      %nav.navbar.navbar-default{ role: "navigation" }
-        .container
-          .navbar-header
-            %button.navbar-toggle.collapsed{
-              type: "button",
-              data: { toggle: "collapse", target: "#main-navbar" },
-              aria: { expanded: "false" }
-            }
-              %span.sr-only Toggle navigation
-              %span.icon-bar
-              %span.icon-bar
-              %span.icon-bar
-
-            / = link_to "Epifactors", root_path, class: "navbar-brand"
-
+      %nav.navbar.navbar-expand-md.bg-secondary-subtle.mb-1.py-1{data: {"bs-theme": "light"}}
+        .container-fluid
           #main-navbar.collapse.navbar-collapse
-            %ul.nav.navbar-nav
-              %li= link_to "Home", root_path
-              %li
-                = link_to "Proteins", genes_path,
-                  data: bootstrap_tooltip_data("Please note that the whole table may take a few seconds to load.", placement: "right"),
-                  class: "has-tooltip"
-              %li= link_to "Сomplexes", protein_complexes_path
-              %li= link_to "Histones and Protamines", histones_path
-              %li= link_to "lncRNAs", lncrnas_path
-              %li
-                = link_to "Expression", samples_path,
-                  data: bootstrap_tooltip_data("Please note that the whole table may take a few seconds to load.", placement: "right"),
-                  class: "has-tooltip"
-              %li= link_to "Docs and Downloads", epifactors_description_path
-
-            = form_tag epifactors_search_path, class: "pull-right navbar-search navbar-form", role: "search" do
-              .form-group
-                = label_tag do
-                  Search:
-                  = text_field_tag "search", params[:search] #, class: "form-control"
-              = select_tag "kind", options_for_select({ "Genes" => :genes, "Сomplexes" => :protein_complexes, "Histones and protamines" => :histones, "lncRNAs" => :lncrnas }, [:genes, :protein_complexes, :histones, :lncrnas].include?(params[:controller].to_sym) ? params[:controller].to_sym : :genes) #, class: "form-control"
-              = submit_tag "Search" #, class: "btn btn-default"
+            %ul.navbar-nav.me-auto.mb-2.mb-md-0
+              %li.nav-item= link_to "Home", root_path, class: "nav-link"
+              %li.nav-item= link_to "Proteins", genes_path, class: "nav-link has-tooltip", data: bootstrap_tooltip_data("Please note that the whole table may take a few seconds to load.", placement: 'right')
+              %li.nav-item= link_to "Сomplexes", protein_complexes_path, class: "nav-link"
+              %li.nav-item= link_to "Histones and Protamines", histones_path, class: "nav-link"
+              %li.nav-item= link_to "lncRNAs", lncrnas_path, class: "nav-link"
+              %li.nav-item= link_to "Expression", samples_path, class: "nav-link has-tooltip", data: bootstrap_tooltip_data("Please note that the whole table may take a few seconds to load.", placement: 'right')
+              %li.nav-item= link_to "Docs and Downloads", epifactors_description_path, class: "nav-link"
+            = form_tag epifactors_search_path, class: "d-flex flex-wrap flex-lg-nowrap align-items-center gap-1 ms-md-auto mb-0", role: "search" do
+              = label_tag "search", "Search:", class: "visually-hidden"
+              = text_field_tag "search", params[:search], class: "form-control form-control-sm", placeholder: "Search"
+              = select_tag "kind",
+                options_for_select({"Genes" => :genes, "Сomplexes" => :protein_complexes, "Histones and protamines" => :histones, "lncRNAs" => :lncrnas}, [:genes, :protein_complexes, :histones, :lncrnas].include?(params[:controller].to_sym) ? params[:controller].to_sym : :genes), class: "form-select form-select-sm w-auto"
+              = submit_tag "Search", class: "btn btn-outline-secondary btn-sm"
+          %button.navbar-toggler{type: "button", data: {"bs-toggle": "collapse", "bs-target": "#main-navbar"}, aria: {controls: "main-navbar", expanded: "false", label: "Toggle navigation"}, class: 'ms-auto'}
+            %span.navbar-toggler-icon
     %div{class: ['container-fluid', "controller-#{params[:controller]}", "action-#{params[:action]}"] }
       = yield
     %footer

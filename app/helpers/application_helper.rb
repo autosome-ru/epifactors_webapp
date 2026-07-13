@@ -32,9 +32,9 @@ module ApplicationHelper
 
   def bootstrap_tooltip_data(title, placement: "bottom")
     {
-      "toggle": "tooltip",
-      "placement": placement,
-      "title": title,
+      "bs-toggle": "tooltip",
+      "bs-placement": placement,
+      "bs-title": title,
     }
   end
 
