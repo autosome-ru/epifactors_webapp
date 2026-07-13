@@ -4,10 +4,6 @@ import { initBootstrapWidgets } from "./initializers/bootstrap";
 
 import "select2"
 
-import "jquery-ui/ui/widgets/datepicker"
-import "jquery-ui/ui/widgets/slider"
-import "jquery-ui/ui/widgets/spinner"
-
 // Tablesorter should be loaded before calling `.tablesorter()`
 import "./vendor/tablesorter"
 

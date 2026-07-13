@@ -76,7 +76,6 @@ import "./formatters"
           }
 
           $select.select2({
-            theme: 'bootstrap',
             closeOnSelect: false,
             width: 'resolve'
           });
