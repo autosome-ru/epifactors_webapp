@@ -1,5 +1,5 @@
 import $ from "jquery";
-import "bootstrap"
+import { initBootstrapWidgets } from "../initializers/bootstrap";
 import "../vendor/tablesorter";
 import "./formatters"
 
@@ -192,7 +192,7 @@ import "./formatters"
       $('.loading_table').hide();
     },
     onRenderHeader: function(index){
-      $(this).find('.has-tooltip').tooltip(); // As headers can be rerendered, collective .tooltip() call doesn't work
+      initBootstrapWidgets(this);  // As headers can be rerendered, collective .tooltip() call doesn't work
     }
   }
 })(window.epigeneDB = window.epigeneDB || {}, $);
