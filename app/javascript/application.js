@@ -14,4 +14,4 @@ import "./features/formatters"
 import "./features/select_columns"
 import "./features/tablesorter_defaults"
 
-document.addEventListener('DOMContentLoaded', initBootstrapWidgets);
+document.addEventListener('DOMContentLoaded', (ev) => initBootstrapWidgets(document));
