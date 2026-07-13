@@ -20,10 +20,10 @@
         %tr
           = sample_table_header :sample_kind, class: ['group-text', 'sample_kind'] do |html_text|
             = html_text
-            .help-icon.has-tooltip{data: {toggle: 'tooltip', placement: 'bottom', title: 'Choose sample class (cell_line, primary_cell, tissue, fractionation or timecourse)'}}
+            .help-icon.has-tooltip{data: bootstrap_tooltip_data('Choose sample class (cell_line, primary_cell, tissue, fractionation or timecourse)')}
           = sample_table_header :sample_name, show_always: true, class: ['sample_link'], data: {'sample-format' => 'short'} do |html_text|
             = html_text
-            .help-icon.has-tooltip{data: {toggle: 'tooltip', placement: 'bottom', title: 'Choose the sample of interest'}}
+            .help-icon.has-tooltip{data: bootstrap_tooltip_data('Choose the sample of interest')}
       %tbody
         - @samples.each do |sample|
           %tr

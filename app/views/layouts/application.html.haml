@@ -42,14 +42,14 @@
               %li= link_to "Home", root_path
               %li
                 = link_to "Proteins", genes_path,
-                  data: { toggle: "tooltip", placement: "right", title: "Please note that the whole table may take a few seconds to load." },
+                  data: bootstrap_tooltip_data("Please note that the whole table may take a few seconds to load.", placement: "right"),
                   class: "has-tooltip"
               %li= link_to "Сomplexes", protein_complexes_path
               %li= link_to "Histones and Protamines", histones_path
               %li= link_to "lncRNAs", lncrnas_path
               %li
                 = link_to "Expression", samples_path,
-                  data: { toggle: "tooltip", placement: "right", title: "Please note that the whole table may take a few seconds to load." },
+                  data: bootstrap_tooltip_data("Please note that the whole table may take a few seconds to load.", placement: "right"),
                   class: "has-tooltip"
               %li= link_to "Docs and Downloads", epifactors_description_path
 

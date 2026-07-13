@@ -30,22 +30,26 @@ module ApplicationHelper
     end
   end
 
+  def bootstrap_tooltip_data(title, placement: "bottom")
+    {
+      "toggle": "tooltip",
+      "placement": placement,
+      "title": title,
+    }
+  end
+
   def download_button
-    content_tag :button, 'Get CSV', class: ['download', 'has-tooltip'],
-                                    type: 'button',
-                                    data: { toggle: 'tooltip',
-                                            placement: 'right',
-                                            title: 'CSV export works in Firefox / Google Chrome / IE 11 only.'
-                                          }
+    content_tag :button, 'Get CSV',
+                          class: ['download', 'has-tooltip'],
+                          type: 'button',
+                          data: bootstrap_tooltip_data('CSV export works in Firefox / Google Chrome / IE 11 only.', placement: "right")
   end
 
   def full_name_button
-    content_tag :button, 'Full/short names', class: ['toggle-sample-format', 'has-tooltip'],
-                                    type: 'button',
-                                    data: { toggle: 'tooltip',
-                                            placement: 'right',
-                                            title: 'Show or hide FANTOM5 library ID.'
-                                          }
+    content_tag :button, 'Full/short names',
+                          class: ['toggle-sample-format', 'has-tooltip'],
+                          type: 'button',
+                          data: bootstrap_tooltip_data('Show or hide FANTOM5 library ID.', placement: "right")
   end
 
   # "abc, def" --> "{decorated abc}, {decorated def}"

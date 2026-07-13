@@ -26,7 +26,7 @@
           = lncrna_table_header :specific_target, show_always: true, class: ['splitted_terms_filter', 'filter-onlyAvail']
           = lncrna_table_header :uniprot_id_target, hide_by_default: true, dont_sort: true, class: 'uniprot_id_target' do |content|
             = content
-            .export_uniprot.has-tooltip{data: {toggle: 'tooltip', placement: 'bottom', title: 'Send the current gene list to Uniprot.'} }
+            .export_uniprot.has-tooltip{data: bootstrap_tooltip_data('Send the current gene list to Uniprot.') }
           = lncrna_table_header :pmid_target, hide_by_default: true, dont_sort: true, class: 'pmid'
           = lncrna_table_header :comment, show_always: true, dont_sort: true, class: 'comment'
           = lncrna_table_header :status, hide_by_default: true
