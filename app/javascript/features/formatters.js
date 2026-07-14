@@ -1,5 +1,5 @@
 import $ from "jquery";
-import "../vendor/tablesorter";
+import "../initializers/tablesorter";
 
 ;(function(epigeneDB, $, undefined) {
 

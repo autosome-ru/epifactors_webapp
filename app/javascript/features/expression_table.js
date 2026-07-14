@@ -1,5 +1,5 @@
 import $ from "jquery";
-import "../vendor/tablesorter";
+import "../initializers/tablesorter";
 import "./tablesorter_defaults"
 import "./select_columns"
 

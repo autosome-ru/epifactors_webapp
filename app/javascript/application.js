@@ -5,7 +5,7 @@ import { initBootstrapWidgets } from "./initializers/bootstrap";
 import "select2"
 
 // Tablesorter should be loaded before calling `.tablesorter()`
-import "./vendor/tablesorter"
+import "./initializers/tablesorter"
 
 import "./features/animate_svg"
 import "./features/epigenes"

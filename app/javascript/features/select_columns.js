@@ -1,6 +1,6 @@
 import $ from "jquery";
 import { Popover } from "bootstrap";
-import "../vendor/tablesorter";
+import "../initializers/tablesorter";
 
 ;(function(epigeneDB, $, undefined){
 

@@ -1,6 +1,6 @@
 import $ from "jquery";
 import { initBootstrapWidgets } from "../initializers/bootstrap";
-import "../vendor/tablesorter";
+import "../initializers/tablesorter";
 import "./formatters"
 
 ;(function(epigeneDB, $, undefined) {

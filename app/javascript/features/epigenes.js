@@ -1,6 +1,6 @@
 import $ from "jquery";
 import { Tooltip } from "bootstrap";
-import "../vendor/tablesorter";
+import "../initializers/tablesorter";
 import "./tablesorter_defaults"
 import "./select_columns"
 
