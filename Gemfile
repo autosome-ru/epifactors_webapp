@@ -53,9 +53,11 @@ gem 'haml-rails'
 gem 'draper'
 # gem 'pg'
 gem 'actionpack-action_caching'
-gem "json"
+gem "json", "<3"
 gem 'net-http'
 gem 'nokogiri'
+
+gem 'ostruct'
 
 group :development, :test do
   # Draw DB diagrams (https://github.com/preston/railroady)
